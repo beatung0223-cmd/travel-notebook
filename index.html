@@ -129,7 +129,7 @@ code{background:var(--soft);padding:1px 5px;font-size:12px}
     <h2>加入朋友的旅程</h2>
     <div class="meta">請朋友開啟他的旅程，按右上角「分享旅程」取得邀請碼，貼到下面。第一次使用時，邀請碼會自動帶入雲端連線設定，你不需要另外設定。</div>
     <label>邀請碼</label>
-    <textarea id="joinCode" placeholder="輸入邀請碼（例如：beatrip2026）"></textarea>
+    <textarea id="joinCode" placeholder="貼上以 TRAVEL- 開頭的邀請碼"></textarea>
     <label>你的名稱</label><input id="joinName" placeholder="例如：小明">
     <button class="primary" id="btnJoin">加入旅程</button>
   </div>
@@ -490,7 +490,7 @@ async function createTrip(){
   if(!name){alert("請輸入旅程名稱");return;}
   if(!$("tripStart").value||!$("tripEnd").value){alert("請選擇出發及回程日期");return;}
   if($("tripEnd").value<$("tripStart").value){alert("回程日期不能早於出發日期");return;}
-  var id="beatrip2026";
+  var id=cloud.doc(cloud.collection(cloud.db,"trips")).id;
   var mid=uid();
   var t={id:id,name:name,start:$("tripStart").value,end:$("tripEnd").value,plans:[],jr:[],hotels:[],expenses:[],
     members:[{id:mid,name:$("myName").value.trim()||"我",isOwner:true}]};
@@ -521,23 +521,7 @@ function addMember(){
   t.members.push({id:uid(),name:name,isOwner:false});$("newMemberName").value="";save();render();
 }
 
-function deleteMember(id){
-  var t=activeTrip();if(!t)return;
-  var m=t.members.find(function(x){return x.id===id;});
-  if(!m)return;
-  if(m.isOwner){alert("無法刪除旅程建立者");return;}
-  if(t.members.length<=1){alert("旅程至少需要保留一位成員");return;}
-  if(!confirm("確定刪除成員「"+m.name+"」？"))return;
-  t.members=t.members.filter(function(x){return x.id!==id;});
-  t.expenses.forEach(function(e){
-    if(e.split&&Array.isArray(e.participants)){
-      e.participants=e.participants.filter(function(pid){return pid!==id;});
-    }
-  });
-  save();render();
-}
-
-function encodeInvite(id){return "beatrip2026";}
+function encodeInvite(id){return "TRAVEL-"+btoa(JSON.stringify({c:state.config,t:id}));}
 function decodeInvite(code){
   code=String(code).replace(/\s+/g,"");
   if(code.indexOf("TRAVEL-")!==0)return {t:code,c:null};
@@ -547,8 +531,9 @@ function decodeInvite(code){
 function shareTrip(){
   var t=activeTrip();
   if(!t){alert("請先開啟要分享的旅程");return;}
-  $("shareCode").value="beatrip2026";
-  $("shareDesc").textContent="把邀請碼 beatrip2026 傳給朋友。朋友在「加入朋友的旅程」輸入後，就會連到同一個雲端旅程，之後所有人的修改都會即時同步。";
+  if(!state.config){alert("沒有雲端設定，無法分享");return;}
+  $("shareCode").value=encodeInvite(t.id);
+  $("shareDesc").textContent="把這個邀請碼傳給朋友。朋友在「加入朋友的旅程」貼上後，就會連到同一個雲端旅程，之後所有人的修改都會即時同步，不需要再傳碼。邀請碼等同旅程的鑰匙，請只傳給信任的人。";
   $("copyMsg").textContent="";
   show("panelShare",true);
   $("panelShare").scrollIntoView({behavior:"smooth"});
@@ -985,8 +970,7 @@ function renderMembers(){
   var t=activeTrip();if(!t)return;
   $("memberList").innerHTML=t.members.map(function(m){
     var mine=state.me[t.id]===m.id;
-    var delBtn=!m.isOwner?"<button class='small delete' style='margin-left:auto' data-act='delmember' data-id='"+m.id+"'>刪除</button>":"";
-    return "<div class='member'><span class='dot'></span><span>"+esc(m.name)+(m.isOwner?"（旅程建立者）":"")+(mine?"（你）":"")+"</span>"+delBtn+"</div>";}).join("");
+    return "<div class='member'><span class='dot'></span>"+esc(m.name)+(m.isOwner?"（旅程建立者）":"")+(mine?"（你）":"")+"</div>";}).join("");
   var prevPayer=$("expPayer").value;
   $("expPayer").innerHTML=t.members.map(function(m){return "<option value='"+m.id+"'>"+esc(m.name)+"</option>";}).join("");
   var want=prevPayer||String(state.me[t.id]||"");
@@ -1035,8 +1019,6 @@ document.addEventListener("click",function(ev){
   else if(act==="delhotel")deleteHotel(id);
   else if(act==="delplan")deletePlan(id);
   else if(act==="delexp")deleteExpense(id);
-  else if(act==="delmember")deleteMember(id);
-
 });
 $("btnCreate").addEventListener("click",createTrip);
 $("btnShare").addEventListener("click",shareTrip);
@@ -1070,7 +1052,7 @@ if(state.config){
     if(!state.joined.length)setMenu("create");
   }).catch(function(e){setStatus("連線失敗","err");var b=$("errBox");b.classList.remove("hide");b.textContent="雲端連線失敗："+e.message;});
 }else{
-  setMenu("join");
+  setMenu("cloud");
 }
 window.__merge3=merge3;
 })();
