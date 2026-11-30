@@ -82,6 +82,16 @@ button:hover{background:var(--ink);color:#fff}
 .btnrow{display:flex;gap:10px;flex-wrap:wrap}
 .btnrow button{margin-top:14px}
 code{background:var(--soft);padding:1px 5px;font-size:12px}
+
+/* Minimalist & Line Art 視覺強化 */
+.card{position:relative;overflow:hidden;padding:38px 40px}
+@media(max-width:700px){.card{padding:24px 20px}}
+.line-art-bg{position:absolute;right:24px;top:20px;width:130px;height:68px;pointer-events:none;opacity:.35;color:var(--ink)}
+.line-art-bg .sun{fill:var(--accent);stroke:none}
+.line-art-divider{display:flex;align-items:center;gap:14px;margin:28px 0 18px;opacity:.45}
+.line-art-divider svg{height:18px;width:auto;flex:none}
+.line-art-divider::before,.line-art-divider::after{content:"";flex:1;height:1px;background:var(--line)}
+
 </style>
 </head>
 <body>
@@ -170,6 +180,12 @@ code{background:var(--soft);padding:1px 5px;font-size:12px}
     <div class="meta" id="copyMsg"></div>
   </div>
 
+ <svg class="line-art-bg" viewBox="0 0 140 70" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="105" cy="18" r="5" class="sun"/>
+  <path d="M15 52 L48 22 L72 44 L88 30 L125 52"/>
+  <path d="M10 60 Q 32 55, 54 60 T 98 60 T 132 60"/>
+</svg>
+
   <div class="card" id="tripListCard"><h2>我的旅程</h2><div id="tripList"></div><div id="legacyBox"></div></div>
 
   <div id="tripArea" class="hide">
@@ -183,15 +199,24 @@ code{background:var(--soft);padding:1px 5px;font-size:12px}
     </div>
 
     <div id="itinerary" class="card">
+<svg class="line-art-bg" viewBox="0 0 140 70" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round">
+  <circle cx="70" cy="24" r="6" class="sun"/>
+  <path d="M18 54 L54 24 L82 54"/>
+  <path d="M58 54 L92 28 L124 54"/>
+  <line x1="10" y1="54" x2="130" y2="54"/>
+</svg>   
       <div class="cols">
-        <div class="panel">
-          <h2>加入行程</h2>
+             <div class="panel">
+          <h2 id="planFormTitle">加入行程</h2>
           <label>時間</label><input id="planTime" type="time">
           <label>類型</label>
           <select id="planType"><option>景點</option><option>餐廳</option><option>酒店</option><option>交通</option><option>購物</option><option>其他</option></select>
           <label>名稱</label><input id="planTitle" placeholder="例如：淺草寺">
           <label>地點／備註</label><input id="planNote" placeholder="例如：東京都台東區淺草">
           <button class="primary full" id="btnAddPlan">加入行程</button>
+          <button class="full hide" id="planCancelBtn">取消編輯</button>
+        </div>
+
         </div>
         <div class="panel">
           <h2 id="selectedDateTitle">行程</h2>
@@ -201,6 +226,13 @@ code{background:var(--soft);padding:1px 5px;font-size:12px}
     </div>
 
     <div id="jr" class="card hide">
+     <svg class="line-art-bg" viewBox="0 0 140 70" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round">
+  <circle cx="32" cy="22" r="4.5" class="sun"/>
+  <path d="M12 46 C 45 46, 55 24, 90 24 L 128 24"/>
+  <line x1="12" y1="54" x2="128" y2="54"/>
+  <circle cx="90" cy="24" r="2" fill="currentColor"/>
+</svg>
+
       <div class="cols">
         <div class="panel">
           <h2>已加入的交通</h2>
@@ -245,6 +277,13 @@ code{background:var(--soft);padding:1px 5px;font-size:12px}
     </div>
 
     <div id="hotel" class="card hide">
+     <svg class="line-art-bg" viewBox="0 0 140 70" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="106" cy="20" r="4.5" class="sun"/>
+  <path d="M35 54 L65 24 L95 54"/>
+  <line x1="20" y1="54" x2="120" y2="54"/>
+  <circle cx="65" cy="42" r="3"/>
+</svg>
+
       <div class="cols">
         <div class="panel">
           <h2>已加入的酒店</h2>
@@ -266,15 +305,17 @@ code{background:var(--soft);padding:1px 5px;font-size:12px}
     </div>
 
     <div id="expense" class="card hide">
+     <svg class="line-art-bg" viewBox="0 0 140 70" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round">
+  <circle cx="70" cy="34" r="18"/>
+  <circle cx="70" cy="34" r="4" class="sun"/>
+  <line x1="16" y1="34" x2="46" y2="34"/>
+  <line x1="94" y1="34" x2="124" y2="34"/>
+  <path d="M25 56 Q 47 52, 70 56 T 115 56"/>
+</svg>
+
       <div class="cols">
-        <div class="panel">
-          <h2>開支記錄</h2>
-          <div id="expenseList"></div>
-          <button id="btnTotals">顯示每人總開支</button>
-          <div id="memberTotals" class="summary hide"></div>
-        </div>
-        <div class="panel">
-          <h2>加入開支</h2>
+               <div class="panel">
+          <h2 id="expFormTitle">加入開支</h2>
           <label>日期</label><input id="expDate" type="date">
           <label>類別</label>
           <select id="expCategory"><option>交通</option><option>住宿</option><option>餐飲</option><option>門票</option><option>購物</option><option>其他</option></select>
@@ -286,11 +327,21 @@ code{background:var(--soft);padding:1px 5px;font-size:12px}
           <div id="splitMembers" class="hide"></div>
           <label>備註</label><input id="expNote">
           <button class="primary full" id="btnAddExp">加入開支</button>
+          <button class="full hide" id="expCancelBtn">取消編輯</button>
+        </div>
+
         </div>
       </div>
     </div>
 
     <div id="members" class="card hide">
+     <svg class="line-art-bg" viewBox="0 0 140 70" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round">
+  <circle cx="62" cy="32" r="14"/>
+  <circle cx="80" cy="32" r="14"/>
+  <circle cx="108" cy="18" r="4" class="sun"/>
+  <line x1="18" y1="54" x2="124" y2="54"/>
+</svg>
+
       <h2>旅程成員</h2>
       <div id="memberList"></div>
       <label>新增成員名稱（沒有使用 App 的朋友也可以先加入，用來攤分開支）</label><input id="newMemberName" placeholder="例如：小明">
@@ -317,7 +368,7 @@ state.me=state.me||{};
 state.config=state.config||null;
 state.activeId=state.activeId||null;
 state.selectedDate=state.selectedDate||null;
-state.editingJR=null;state.editingHotel=null;
+state.editingJR=null;state.editingHotel=null;state.editingPlan=null;state.editingExp=null;
 
 var trips={},bases={},pending={},stash={},lastOut={},unsubs={};
 var cloud=null;
@@ -624,10 +675,23 @@ function addPlan(){
   var t=activeTrip();if(!t)return;
   if(!state.selectedDate){alert("請先選擇日期");return;}
   if(!$("planTitle").value.trim()){alert("請輸入行程名稱");return;}
-  t.plans.push({id:uid(),date:state.selectedDate,time:$("planTime").value||"00:00",type:$("planType").value,
-    title:$("planTitle").value.trim(),note:$("planNote").value.trim(),source:"manual",order:9999});
-  reorderByTime(t,state.selectedDate);
-  $("planTime").value="";$("planTitle").value="";$("planNote").value="";save();render();
+  if(state.editingPlan){
+    var p=t.plans.find(function(x){return x.id===state.editingPlan;});
+    if(p){
+      p.time=$("planTime").value||"00:00";
+      p.type=$("planType").value;
+      p.title=$("planTitle").value.trim();
+      p.note=$("planNote").value.trim();
+      reorderByTime(t,p.date);
+    }
+    cancelPlanEdit();
+  }else{
+    t.plans.push({id:uid(),date:state.selectedDate,time:$("planTime").value||"00:00",type:$("planType").value,
+      title:$("planTitle").value.trim(),note:$("planNote").value.trim(),source:"manual",order:9999});
+    reorderByTime(t,state.selectedDate);
+    resetPlanForm();
+  }
+  save();render();
 }
 function movePlan(id,dir){
   var t=activeTrip();if(!t)return;
@@ -645,17 +709,23 @@ function dropPlan(targetId){
   var moved=list.splice(from,1)[0];list.splice(to,0,moved);
   list.forEach(function(p,k){p.order=k;});dragId=null;save();render();
 }
-function deletePlan(id){
-  var t=activeTrip();
-  var p=t.plans.find(function(x){return x.id===id;});
-  if(!p)return;
-  if(p.hotelId){
-    if(!confirm("這是酒店入住／退房項目，刪除會同時移除整個酒店記錄。確定？"))return;
-    removeHotel(p.hotelId);return;
-  }
-  if(!confirm("確定刪除這個行程？"))return;
-  if(p.jrId){t.jr=t.jr.filter(function(j){return j.id!==p.jrId;});}
-  t.plans=t.plans.filter(function(x){return x.id!==id;});save();render();
+function resetPlanForm(){
+  $("planTime").value="";$("planTitle").value="";$("planNote").value="";
+  $("planFormTitle").textContent="加入行程";$("btnAddPlan").textContent="加入行程";show("planCancelBtn",false);
+}
+function cancelPlanEdit(){state.editingPlan=null;resetPlanForm();}
+function editPlan(id){
+  var t=activeTrip();if(!t)return;
+  var p=t.plans.find(function(x){return x.id===id;});if(!p)return;
+  state.editingPlan=id;
+  $("planTime").value=p.time||"";
+  $("planType").value=p.type||"景點";
+  $("planTitle").value=p.title||"";
+  $("planNote").value=p.note||"";
+  $("planFormTitle").textContent="編輯行程";
+  $("btnAddPlan").textContent="儲存行程";
+  show("planCancelBtn",true);
+  $("planTitle").focus();
 }
 function applyKind(){
   var f=$("trKind").value==="flight";
@@ -859,13 +929,58 @@ function addExpense(){
     document.querySelectorAll(".splitMember").forEach(function(c){if(c.checked)participants.push(+c.value);});
     if(participants.length===0){alert("請選擇參與攤分的成員");return;}
   }
-  t.expenses.push({id:uid(),date:$("expDate").value||state.selectedDate||"",category:$("expCategory").value,amount:amount,
-    currency:$("expCurrency").value,payer:+$("expPayer").value,split:split,participants:participants,note:$("expNote").value.trim()});
-  $("expDate").value="";$("expAmount").value="";$("expNote").value="";$("expSplit").checked=false;toggleSplit();save();render();
+  if(state.editingExp){
+    var e=t.expenses.find(function(x){return x.id===state.editingExp;});
+    if(e){
+      e.date=$("expDate").value||state.selectedDate||"";
+      e.category=$("expCategory").value;
+      e.amount=amount;
+      e.currency=$("expCurrency").value;
+      e.payer=+$("expPayer").value;
+      e.split=split;
+      e.participants=participants;
+      e.note=$("expNote").value.trim();
+    }
+    cancelExpEdit();
+  }else{
+    t.expenses.push({id:uid(),date:$("expDate").value||state.selectedDate||"",category:$("expCategory").value,amount:amount,
+      currency:$("expCurrency").value,payer:+$("expPayer").value,split:split,participants:participants,note:$("expNote").value.trim()});
+    resetExpForm();
+  }
+  save();render();
+}
+function resetExpForm(){
+  $("expDate").value="";$("expAmount").value="";$("expNote").value="";$("expSplit").checked=false;toggleSplit();
+  $("expFormTitle").textContent="加入開支";$("btnAddExp").textContent="加入開支";show("expCancelBtn",false);
+}
+function cancelExpEdit(){state.editingExp=null;resetExpForm();}
+function editExpense(id){
+  var t=activeTrip();if(!t)return;
+  var e=t.expenses.find(function(x){return x.id===id;});if(!e)return;
+  state.editingExp=id;
+  $("expDate").value=e.date||"";
+  $("expCategory").value=e.category||"交通";
+  $("expAmount").value=e.amount;
+  $("expCurrency").value=e.currency||"JPY";
+  $("expPayer").value=String(e.payer);
+  $("expSplit").checked=!!e.split;
+  toggleSplit();
+  if(e.split&&Array.isArray(e.participants)){
+    document.querySelectorAll(".splitMember").forEach(function(c){
+      c.checked=e.participants.indexOf(+c.value)>=0;
+    });
+  }
+  $("expNote").value=e.note||"";
+  $("expFormTitle").textContent="編輯開支";
+  $("btnAddExp").textContent="儲存開支";
+  show("expCancelBtn",true);
+  $("expAmount").focus();
 }
 function deleteExpense(id){
   if(!confirm("確定刪除這筆開支？"))return;
-  var t=activeTrip();t.expenses=t.expenses.filter(function(e){return e.id!==id;});save();render();
+  var t=activeTrip();t.expenses=t.expenses.filter(function(e){return e.id!==id;});
+  if(state.editingExp===id)cancelExpEdit();
+  save();render();
 }
 function nameOf(t,id){var m=t.members.find(function(x){return x.id===id;});return m?m.name:"未知";}
 function showMemberTotals(){
