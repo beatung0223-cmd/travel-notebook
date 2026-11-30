@@ -125,40 +125,6 @@ code{background:var(--soft);padding:1px 5px;font-size:12px}
     <button class="primary" id="btnCreate">建立旅程</button>
   </div>
 
-  <div class="card hide" id="panelJoin">
-    <h2>加入朋友的旅程</h2>
-    <div class="meta">請朋友開啟他的旅程，按右上角「分享旅程」取得邀請碼，貼到下面。第一次使用時，邀請碼會自動帶入雲端連線設定，你不需要另外設定。</div>
-    <label>邀請碼</label>
-    <textarea id="joinCode" placeholder="貼上以 TRAVEL- 開頭的邀請碼"></textarea>
-    <label>你的名稱</label><input id="joinName" placeholder="例如：小明">
-    <button class="primary" id="btnJoin">加入旅程</button>
-  </div>
-
-  <div class="card hide" id="panelCloud">
-    <h2>雲端設定（Firebase）</h2>
-    <div class="meta" id="cloudState"></div>
-    <div id="cloudSetup">
-      <div class="meta">
-        只需由旅程建立者設定一次：
-        <ol>
-          <li>到 <b>console.firebase.google.com</b> 建立專案（可關閉 Google Analytics）。</li>
-          <li>左側「Build」→「Firestore Database」→ 建立資料庫，選任何地區，先以正式模式建立。</li>
-          <li>Firestore 的「規則 Rules」分頁：貼上下面的規則，按「發佈」。</li>
-          <li>專案設定（齒輪）→「你的應用程式」→ 新增網頁應用程式 <code>&lt;/&gt;</code>，複製 <code>firebaseConfig</code>。</li>
-          <li>把整段 <code>firebaseConfig</code> 貼到下面，按「儲存並連線」。</li>
-        </ol>
-      </div>
-      <label>Firestore 規則（複製到 Firebase）</label>
-      <textarea id="rulesText" readonly style="height:190px"></textarea>
-      <label>貼上 firebaseConfig</label>
-      <textarea id="cfgText" placeholder='const firebaseConfig = { apiKey: "...", authDomain: "...", projectId: "...", ... };'></textarea>
-      <div class="btnrow">
-        <button class="primary" id="btnSaveCfg">儲存並連線</button>
-        <button id="btnClearCfg">清除雲端設定</button>
-      </div>
-    </div>
-  </div>
-
   <div class="card hide" id="panelShare">
     <h2>分享旅程</h2>
     <div class="meta" id="shareDesc"></div>
