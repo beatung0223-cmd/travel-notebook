@@ -70,7 +70,9 @@ button:hover{background:var(--ink);color:#fff}
 .small:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 .delete:hover{background:var(--accent);border-color:var(--accent)}
 .empty{color:var(--sub);font-size:13px;padding:14px 0}
-.member{margin:10px 0;display:flex;align-items:center;gap:10px}
+.member{margin:0;padding:10px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.member:last-child{border-bottom:0}
+.member .who{display:flex;align-items:center;gap:10px}
 .dot{width:10px;height:10px;border:1px solid var(--ink);border-radius:50%}
 .splitrow{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:14px}
 .splitrow label{margin:0;font-size:13px;letter-spacing:.08em;color:var(--ink)}
@@ -78,15 +80,18 @@ button:hover{background:var(--ink);color:#fff}
 .preview{border:1px dashed var(--line);padding:10px;font-size:12px;white-space:pre-wrap;max-height:160px;overflow:auto;margin-top:8px;color:var(--sub)}
 .dragover{background:var(--soft)}
 .wave{display:block;width:100%;height:24px;margin:10px 0 0;opacity:.55}
-.hide{display:none !important}
+.hide{display:none}
 .btnrow{display:flex;gap:10px;flex-wrap:wrap}
 .btnrow button{margin-top:14px}
 code{background:var(--soft);padding:1px 5px;font-size:12px}
+details{margin-top:18px}
+summary{cursor:pointer;font-size:12px;color:var(--sub);letter-spacing:.15em}
+.bigcode{font-size:22px;letter-spacing:.2em;font-weight:400;padding:10px 0}
 </style>
 </head>
 <body>
 <header>
- <div class="top">
+  <div class="top">
     <div class="brand">
       <svg class="logo" viewBox="0 0 40 40" fill="none" stroke="#2a2a2a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="20" cy="20" r="18"/>
@@ -104,7 +109,6 @@ code{background:var(--soft);padding:1px 5px;font-size:12px}
   <div class="menu">
     <button id="menuCreate" data-menu="create"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg><span>建立旅程</span></button>
     <button id="menuJoin" data-menu="join"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v8M8.5 12.5 12 16l3.5-3.5"/></svg><span>加入朋友的旅程</span></button>
-    <button id="menuCloud" class="hide" data-menu="cloud"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7 9.5 4.25 4.25 0 0 0 7 18z"/></svg><span>雲端設定</span></button>
   </div>
 </header>
 <div class="wrap">
@@ -127,9 +131,9 @@ code{background:var(--soft);padding:1px 5px;font-size:12px}
 
   <div class="card hide" id="panelJoin">
     <h2>加入朋友的旅程</h2>
-    <div class="meta">請朋友開啟他的旅程，按右上角「分享旅程」取得邀請碼，貼到下面。第一次使用時，邀請碼會自動帶入雲端連線設定，你不需要另外設定。</div>
+    <div class="meta">請朋友開啟他的旅程，按右上角「分享旅程」，把邀請碼傳給你，貼到下面即可。</div>
     <label>邀請碼</label>
-    <textarea id="joinCode" placeholder="貼上以 TRAVEL- 開頭的邀請碼"></textarea>
+    <input id="joinCode" placeholder="例如：beatrip2026">
     <label>你的名稱</label><input id="joinName" placeholder="例如：小明">
     <button class="primary" id="btnJoin">加入旅程</button>
   </div>
@@ -141,15 +145,15 @@ code{background:var(--soft);padding:1px 5px;font-size:12px}
       <div class="meta">
         只需由旅程建立者設定一次：
         <ol>
-          <li>到 <b>console.firebase.google.com</b> 建立專案（可關閉 Google Analytics）。</li>
-          <li>左側「Build」→「Firestore Database」→ 建立資料庫，選任何地區，先以正式模式建立。</li>
+          <li>到 <b>console.firebase.google.com</b> 建立專案。</li>
+          <li>建立 Firestore Database（任何地區）。</li>
           <li>Firestore 的「規則 Rules」分頁：貼上下面的規則，按「發佈」。</li>
-          <li>專案設定（齒輪）→「你的應用程式」→ 新增網頁應用程式 <code>&lt;/&gt;</code>，複製 <code>firebaseConfig</code>。</li>
-          <li>把整段 <code>firebaseConfig</code> 貼到下面，按「儲存並連線」。</li>
+          <li>專案設定 → 新增網頁應用程式 <code>&lt;/&gt;</code>，複製 <code>firebaseConfig</code>。</li>
+          <li>貼到下面，按「儲存並連線」。</li>
         </ol>
       </div>
       <label>Firestore 規則（複製到 Firebase）</label>
-      <textarea id="rulesText" readonly style="height:190px"></textarea>
+      <textarea id="rulesText" readonly style="height:260px"></textarea>
       <label>貼上 firebaseConfig</label>
       <textarea id="cfgText" placeholder='const firebaseConfig = { apiKey: "...", authDomain: "...", projectId: "...", ... };'></textarea>
       <div class="btnrow">
@@ -161,13 +165,21 @@ code{background:var(--soft);padding:1px 5px;font-size:12px}
 
   <div class="card hide" id="panelShare">
     <h2>分享旅程</h2>
-    <div class="meta" id="shareDesc"></div>
-    <textarea id="shareCode" readonly></textarea>
+    <div class="meta">把下面的邀請碼傳給朋友，朋友在「加入朋友的旅程」輸入即可。邀請碼等同旅程的鑰匙，請只傳給信任的人。</div>
+    <label>邀請碼</label>
+    <input id="shareShort" class="bigcode" value="beatrip2026">
     <div class="btnrow">
-      <button class="primary" id="btnCopy">複製邀請碼</button>
+      <button class="primary" id="btnApplyCode">啟用邀請碼</button>
+      <button id="btnCopyShort">複製邀請碼</button>
       <button id="btnCloseShare">關閉</button>
     </div>
-    <div class="meta" id="copyMsg"></div>
+    <div class="meta" id="shareMsg"></div>
+    <details>
+      <summary>進階：完整邀請碼（含雲端連線設定）</summary>
+      <div class="meta">如果朋友的裝置還沒有連接雲端，可以改用下面這串完整邀請碼，貼到「加入朋友的旅程」。</div>
+      <textarea id="shareCode" readonly></textarea>
+      <button id="btnCopy">複製完整邀請碼</button>
+    </details>
   </div>
 
   <div class="card" id="tripListCard"><h2>我的旅程</h2><div id="tripList"></div><div id="legacyBox"></div></div>
@@ -185,13 +197,15 @@ code{background:var(--soft);padding:1px 5px;font-size:12px}
     <div id="itinerary" class="card">
       <div class="cols">
         <div class="panel">
-          <h2>加入行程</h2>
+          <h2 id="planFormTitle">加入行程</h2>
+          <label>日期</label><input id="planDate" type="date">
           <label>時間</label><input id="planTime" type="time">
           <label>類型</label>
           <select id="planType"><option>景點</option><option>餐廳</option><option>酒店</option><option>交通</option><option>購物</option><option>其他</option></select>
           <label>名稱</label><input id="planTitle" placeholder="例如：淺草寺">
           <label>地點／備註</label><input id="planNote" placeholder="例如：東京都台東區淺草">
           <button class="primary full" id="btnAddPlan">加入行程</button>
+          <button class="full hide" id="btnCancelPlan">取消編輯</button>
         </div>
         <div class="panel">
           <h2 id="selectedDateTitle">行程</h2>
@@ -274,7 +288,7 @@ code{background:var(--soft);padding:1px 5px;font-size:12px}
           <div id="memberTotals" class="summary hide"></div>
         </div>
         <div class="panel">
-          <h2>加入開支</h2>
+          <h2 id="expFormTitle">加入開支</h2>
           <label>日期</label><input id="expDate" type="date">
           <label>類別</label>
           <select id="expCategory"><option>交通</option><option>住宿</option><option>餐飲</option><option>門票</option><option>購物</option><option>其他</option></select>
@@ -286,6 +300,7 @@ code{background:var(--soft);padding:1px 5px;font-size:12px}
           <div id="splitMembers" class="hide"></div>
           <label>備註</label><input id="expNote">
           <button class="primary full" id="btnAddExp">加入開支</button>
+          <button class="full hide" id="btnCancelExp">取消編輯</button>
         </div>
       </div>
     </div>
@@ -295,7 +310,7 @@ code{background:var(--soft);padding:1px 5px;font-size:12px}
       <div id="memberList"></div>
       <label>新增成員名稱（沒有使用 App 的朋友也可以先加入，用來攤分開支）</label><input id="newMemberName" placeholder="例如：小明">
       <button class="primary" id="btnAddMember">加入成員</button>
-      <div class="summary meta">要邀請朋友一起編輯，請按右上角「分享旅程」，把邀請碼傳給朋友。朋友加入後，所有人的修改都會即時同步。</div>
+      <div class="summary meta">要邀請朋友一起編輯，請按右上角「分享旅程」取得邀請碼。朋友加入後，所有人的修改都會即時同步。</div>
     </div>
     <svg class="wave" viewBox="0 0 600 24" preserveAspectRatio="none" fill="none" stroke="#2a2a2a" stroke-width=".8"><path d="M0 12c25-14 50 14 75 0s50 14 75 0 50 14 75 0 50 14 75 0 50 14 75 0 50 14 75 0 50 14 75 0 50 14 75 0"/></svg>
   </div>
@@ -303,10 +318,14 @@ code{background:var(--soft);padding:1px 5px;font-size:12px}
 <script>
 (function(){
 "use strict";
+/* 如要讓所有朋友免設定，可把 firebaseConfig 貼在這裡，例如：
+   var EMBEDDED_CONFIG={apiKey:"...",authDomain:"...",projectId:"...",storageBucket:"...",messagingSenderId:"...",appId:"..."}; */
+var EMBEDDED_CONFIG=null;
+var DEFAULT_CODE="beatrip2026";
 var FB_VER="13.4.0";
-var RULES="rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /trips/{tripId} {\n      allow get: if true;\n      allow create, update: if request.resource.data.id == tripId;\n      allow list, delete: if false;\n    }\n  }\n}";
+var RULES="rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /trips/{tripId} {\n      allow get: if true;\n      allow create, update: if request.resource.data.id == tripId;\n      allow list, delete: if false;\n    }\n    match /codes/{code} {\n      allow get: if true;\n      allow create: if request.resource.data.tripId is string;\n      allow update, list, delete: if false;\n    }\n  }\n}";
 var LISTS=["members","plans","jr","hotels","expenses"];
-var SCALARS=["name","start","end"];
+var SCALARS=["name","start","end","inviteCode"];
 var KEY="travelCloud1";
 
 var state;
@@ -317,11 +336,10 @@ state.me=state.me||{};
 state.config=state.config||null;
 state.activeId=state.activeId||null;
 state.selectedDate=state.selectedDate||null;
-state.editingJR=null;state.editingHotel=null;
+state.editingJR=null;state.editingHotel=null;state.editingPlan=null;state.editingExpense=null;
 
 var trips={},bases={},pending={},stash={},lastOut={},unsubs={};
-var cloud=null;
-var dragId=null;
+var cloud=null,dragId=null,planDateAuto=null;
 
 function $(id){return document.getElementById(id);}
 function show(id,on){$(id).classList.toggle("hide",!on);}
@@ -332,6 +350,8 @@ function activeTrip(){return state.activeId&&trips[state.activeId]?ensure(trips[
 function uid(){return Date.now()+Math.floor(Math.random()*100000);}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function fmt(n){return Number(n).toLocaleString(undefined,{maximumFractionDigits:2});}
+function normCode(s){return String(s||"").trim().toLowerCase();}
+function validCode(s){return /^[a-z0-9_-]{4,40}$/.test(s);}
 function dateRange(start,end){
   var out=[];if(!start||!end)return out;
   var s=start.split("-").map(Number),e=end.split("-").map(Number);
@@ -343,13 +363,8 @@ function nightsBetween(a,b){
   var x=a.split("-").map(Number),y=b.split("-").map(Number);
   return Math.round((new Date(y[0],y[1]-1,y[2])-new Date(x[0],x[1]-1,x[2]))/86400000);
 }
+function setStatus(text,kind){$("syncText").textContent=text;$("syncStatus").className="status"+(kind?" "+kind:"");}
 
-function setStatus(text,kind){
-  $("syncText").textContent=text;
-  $("syncStatus").className="status"+(kind?" "+kind:"");
-}
-
-/* ---------- 三方合併：只套用「本機改動」，保留朋友同時做的改動 ---------- */
 function merge3(base,local,remote){
   var out=clone(remote);
   SCALARS.forEach(function(k){
@@ -373,7 +388,6 @@ function merge3(base,local,remote){
   return out;
 }
 
-/* ---------- Firebase ---------- */
 async function initCloud(config){
   setStatus("連線中…","busy");
   var appM=await import("https://www.gstatic.com/firebasejs/"+FB_VER+"/firebase-app.js");
@@ -381,7 +395,7 @@ async function initCloud(config){
   var app=appM.initializeApp(config);
   var db;
   try{db=fsM.initializeFirestore(app,{experimentalAutoDetectLongPolling:true});}catch(e){db=fsM.getFirestore(app);}
-  cloud={db:db,doc:fsM.doc,collection:fsM.collection,onSnapshot:fsM.onSnapshot,getDoc:fsM.getDoc,runTransaction:fsM.runTransaction};
+  cloud={db:db,doc:fsM.doc,collection:fsM.collection,onSnapshot:fsM.onSnapshot,getDoc:fsM.getDoc,setDoc:fsM.setDoc,runTransaction:fsM.runTransaction};
   setStatus("已連線","ok");
   state.joined.forEach(subscribe);
   renderCloudPanel();render();
@@ -445,8 +459,7 @@ async function pushTrip(t){
 }
 function save(){persist();var t=activeTrip();if(t)pushTrip(t);}
 
-/* ---------- 選單 ---------- */
-var MENUS=["create","join","cloud"];
+var MENUS=["create","join"];
 function menuName(n){return n.charAt(0).toUpperCase()+n.slice(1);}
 function setMenu(name){
   var cur="";
@@ -456,14 +469,16 @@ function setMenu(name){
     $("menu"+menuName(m)).classList.toggle("open",next===m);
     show("panel"+menuName(m),next===m);
   });
+  if(next)show("panelCloud",false);
+}
+function openCloudPanel(){
+  MENUS.forEach(function(m){$("menu"+menuName(m)).classList.remove("open");show("panel"+menuName(m),false);});
+  show("panelCloud",true);
 }
 function renderCloudPanel(){
   $("rulesText").value=RULES;
-  if(cloud&&state.config){
-    $("cloudState").textContent="已連線到 Firebase 專案："+state.config.projectId+"。如要更換，可貼上新的 firebaseConfig；清除設定不會刪除雲端資料。";
-  }else{
-    $("cloudState").textContent="尚未設定雲端。若你是被邀請的朋友，直接到「加入朋友的旅程」貼上邀請碼即可，不需要在這裡設定。";
-  }
+  var cfg=EMBEDDED_CONFIG||state.config;
+  $("cloudState").textContent=(cloud&&cfg)?"已連線到 Firebase 專案："+cfg.projectId+"。":"尚未設定雲端。";
 }
 function parseConfig(text){
   var cfg={},re=/["']?(\w+)["']?\s*:\s*["']([^"']*)["']/g,m;
@@ -475,7 +490,7 @@ async function saveConfig(){
   var cfg=parseConfig($("cfgText").value);
   if(!cfg){alert("找不到 apiKey 和 projectId，請確認已完整貼上 firebaseConfig。");return;}
   state.config=cfg;persist();
-  try{await initCloud(cfg);alert("已連線雲端。現在可以建立旅程了。");setMenu("");}
+  try{await initCloud(cfg);alert("已連線雲端。現在可以建立旅程了。");show("panelCloud",false);}
   catch(e){setStatus("連線失敗","err");alert("連線失敗："+e.message);}
 }
 function clearConfig(){
@@ -483,9 +498,8 @@ function clearConfig(){
   state.config=null;state.joined=[];state.activeId=null;persist();location.reload();
 }
 
-/* ---------- 旅程 ---------- */
 async function createTrip(){
-  if(!cloud){alert("請先完成「雲端設定」，或使用朋友的邀請碼加入旅程。");setMenu("cloud");return;}
+  if(!cloud){alert("這部裝置尚未連接雲端。請向管理者索取設定，或使用網站版本。");openCloudPanel();return;}
   var name=$("tripName").value.trim();
   if(!name){alert("請輸入旅程名稱");return;}
   if(!$("tripStart").value||!$("tripEnd").value){alert("請選擇出發及回程日期");return;}
@@ -502,7 +516,9 @@ async function createTrip(){
 }
 function openTrip(id){
   state.activeId=id;var t=trips[id];
-  state.selectedDate=t?t.start:null;state.editingJR=null;state.editingHotel=null;
+  state.selectedDate=t?t.start:null;
+  state.editingJR=null;state.editingHotel=null;state.editingPlan=null;state.editingExpense=null;
+  resetPlanForm();resetExpForm();
   persist();render();
 }
 function leaveTrip(id){
@@ -514,76 +530,127 @@ function leaveTrip(id){
   persist();render();
 }
 function selectDate(d){state.selectedDate=d;persist();render();}
+
 function addMember(){
   var t=activeTrip();if(!t)return;
   var name=$("newMemberName").value.trim();
   if(!name){alert("請輸入成員名稱");return;}
   t.members.push({id:uid(),name:name,isOwner:false});$("newMemberName").value="";save();render();
 }
+function deleteMember(id){
+  var t=activeTrip();if(!t)return;
+  var m=t.members.find(function(x){return x.id===id;});if(!m)return;
+  if(t.members.length<=1){alert("旅程至少需要保留一位成員。");return;}
+  if(state.me[t.id]===id){alert("不能刪除自己。如要離開旅程，請在「我的旅程」按「離開」。");return;}
+  var paid=t.expenses.filter(function(e){return e.payer===id;}).length;
+  if(paid>0){alert("「"+m.name+"」是 "+paid+" 筆開支的付款人。請先編輯或刪除這些開支，再刪除成員。");return;}
+  if(!confirm("確定刪除成員「"+m.name+"」？他在開支攤分名單中的記錄也會一併移除。"))return;
+  t.members=t.members.filter(function(x){return x.id!==id;});
+  t.expenses.forEach(function(e){
+    if(e.participants&&e.participants.indexOf(id)>=0){
+      e.participants=e.participants.filter(function(x){return x!==id;});
+      if(e.split&&e.participants.length===0)e.split=false;
+    }
+  });
+  save();render();
+}
 
-function encodeInvite(id){return "TRAVEL-"+btoa(JSON.stringify({c:state.config,t:id}));}
-function decodeInvite(code){
-  code=String(code).replace(/\s+/g,"");
-  if(code.indexOf("TRAVEL-")!==0)return {t:code,c:null};
+/* ---------- 邀請碼 ---------- */
+function encodeFull(id){return "TRAVEL-"+btoa(JSON.stringify({c:state.config||EMBEDDED_CONFIG,t:id}));}
+function decodeFull(code){
   var o=JSON.parse(atob(code.slice(7)));
   return {t:o.t,c:o.c};
+}
+async function registerCode(t,code){
+  code=normCode(code);
+  if(!validCode(code))return {ok:false,msg:"邀請碼只可使用英文字母、數字、- 或 _，長度 4–40 個字元。"};
+  var ref=cloud.doc(cloud.db,"codes",code);
+  var snap=await cloud.getDoc(ref);
+  if(snap.exists()){
+    if(snap.data().tripId===t.id)return {ok:true,code:code,msg:"邀請碼已啟用。"};
+    return {ok:false,msg:"邀請碼「"+code+"」已被另一個旅程使用，請改用其他代碼。"};
+  }
+  await cloud.setDoc(ref,{tripId:t.id});
+  return {ok:true,code:code,msg:"邀請碼已啟用。"};
+}
+async function applyCode(){
+  var t=activeTrip();if(!t)return;
+  if(!cloud){$("shareMsg").textContent="尚未連接雲端。";return;}
+  $("shareMsg").textContent="處理中…";
+  try{
+    var r=await registerCode(t,$("shareShort").value);
+    if(r.ok){
+      $("shareShort").value=r.code;
+      if(t.inviteCode!==r.code){t.inviteCode=r.code;save();}
+    }
+    $("shareMsg").textContent=r.msg;
+  }catch(e){
+    $("shareMsg").textContent=(e&&e.code==="permission-denied")?"沒有權限：請先到 Firebase 更新 Firestore 規則（含 codes 規則）。":"失敗："+(e&&e.message?e.message:e);
+  }
 }
 function shareTrip(){
   var t=activeTrip();
   if(!t){alert("請先開啟要分享的旅程");return;}
-  if(!state.config){alert("沒有雲端設定，無法分享");return;}
-  $("shareCode").value=encodeInvite(t.id);
-  $("shareDesc").textContent="把這個邀請碼傳給朋友。朋友在「加入朋友的旅程」貼上後，就會連到同一個雲端旅程，之後所有人的修改都會即時同步，不需要再傳碼。邀請碼等同旅程的鑰匙，請只傳給信任的人。";
-  $("copyMsg").textContent="";
+  $("shareShort").value=t.inviteCode||DEFAULT_CODE;
+  var cfg=state.config||EMBEDDED_CONFIG;
+  $("shareCode").value=cfg?encodeFull(t.id):"";
+  $("shareMsg").textContent="";
   show("panelShare",true);
   $("panelShare").scrollIntoView({behavior:"smooth"});
+  applyCode();
 }
-function copyShare(){
-  var ta=$("shareCode");ta.focus();ta.select();
+function copyText(ta,msgEl){
+  ta.focus();ta.select();
   var ok=false;try{ok=document.execCommand("copy");}catch(e){}
   if(!ok&&navigator.clipboard){
-    navigator.clipboard.writeText(ta.value).then(function(){$("copyMsg").textContent="已複製。";},function(){$("copyMsg").textContent="自動複製失敗，請手動全選後複製。";});
+    navigator.clipboard.writeText(ta.value).then(function(){msgEl.textContent="已複製。";},function(){msgEl.textContent="自動複製失敗，請手動複製。";});
     return;
   }
-  $("copyMsg").textContent=ok?"已複製。":"自動複製失敗，請手動全選後複製。";
+  msgEl.textContent=ok?"已複製。":"自動複製失敗，請手動複製。";
 }
 async function joinTrip(){
   var raw=$("joinCode").value.trim();
-  if(!raw){alert("請貼上邀請碼");return;}
-  var inv;
-  try{inv=decodeInvite(raw);}catch(e){alert("邀請碼格式不正確，請確認已完整複製。");return;}
+  if(!raw){alert("請輸入邀請碼");return;}
   try{
-    if(!cloud){
-      if(!inv.c){alert("你的裝置尚未設定雲端。請使用完整的邀請碼（以 TRAVEL- 開頭）。");return;}
-      state.config=inv.c;persist();await initCloud(inv.c);
+    var tripId=null;
+    if(raw.replace(/\s+/g,"").indexOf("TRAVEL-")===0){
+      var inv=decodeFull(raw.replace(/\s+/g,""));
+      if(!cloud){
+        if(!inv.c){alert("邀請碼沒有連線設定。");return;}
+        state.config=inv.c;persist();await initCloud(inv.c);
+      }
+      tripId=inv.t;
+    }else{
+      if(!cloud){alert("這部裝置尚未連接雲端。請改用旅程建立者提供的網站，或請他提供「完整邀請碼」。");return;}
+      var cs=await cloud.getDoc(cloud.doc(cloud.db,"codes",normCode(raw)));
+      tripId=cs.exists()?cs.data().tripId:raw;
     }
-    if(state.joined.indexOf(inv.t)>=0){openTrip(inv.t);setMenu("");alert("你已經在這個旅程中。");return;}
-    var snap=await cloud.getDoc(cloud.doc(cloud.db,"trips",inv.t));
+    if(state.joined.indexOf(tripId)>=0){openTrip(tripId);setMenu("");alert("你已經在這個旅程中。");return;}
+    var snap=await cloud.getDoc(cloud.doc(cloud.db,"trips",tripId));
     if(!snap.exists()){alert("找不到這個旅程，請確認邀請碼正確。");return;}
     var name=$("joinName").value.trim()||(prompt("請輸入你的名稱：")||"").trim();
     if(!name){alert("請輸入你的名稱");return;}
-    var data=snap.data();data.id=inv.t;
+    var data=snap.data();data.id=tripId;
     ensure(data);
-    state.joined.push(inv.t);
+    state.joined.push(tripId);
     applyRemote(data);
-    subscribe(inv.t);
+    subscribe(tripId);
     var mid=uid();
-    trips[inv.t].members.push({id:mid,name:name,isOwner:false});
-    state.me[inv.t]=mid;
-    state.activeId=inv.t;state.selectedDate=data.start;
+    trips[tripId].members.push({id:mid,name:name,isOwner:false});
+    state.me[tripId]=mid;
+    state.activeId=tripId;state.selectedDate=data.start;
     $("joinCode").value="";$("joinName").value="";
-    setMenu("");persist();render();pushTrip(trips[inv.t]);
+    setMenu("");persist();render();pushTrip(trips[tripId]);
   }catch(e){
     alert("加入失敗："+(e&&e.message?e.message:e));
   }
 }
 
-/* ---------- 把舊版本機旅程上傳 ---------- */
 function legacyTrips(){
   try{var o=JSON.parse(localStorage.getItem("travelApp3")||"null");return o&&Array.isArray(o.trips)?o.trips:[];}catch(e){return [];}
 }
 async function uploadLegacy(){
-  if(!cloud){alert("請先完成雲端設定");return;}
+  if(!cloud){alert("請先連接雲端");return;}
   var old=legacyTrips();
   if(!old.length)return;
   if(!confirm("把 "+old.length+" 個舊版本機旅程上傳到雲端？"))return;
@@ -605,14 +672,42 @@ function reorderByTime(t,date){
     if(a.time!==b.time)return a.time.localeCompare(b.time);return (a.order||0)-(b.order||0);});
   list.forEach(function(p,i){p.order=i;});
 }
+function resetPlanForm(){
+  state.editingPlan=null;
+  $("planTime").value="";$("planTitle").value="";$("planNote").value="";$("planType").selectedIndex=0;
+  $("planFormTitle").textContent="加入行程";$("btnAddPlan").textContent="加入行程";show("btnCancelPlan",false);
+  planDateAuto=null;
+}
 function addPlan(){
   var t=activeTrip();if(!t)return;
-  if(!state.selectedDate){alert("請先選擇日期");return;}
+  var date=$("planDate").value||state.selectedDate;
+  if(!date){alert("請先選擇日期");return;}
   if(!$("planTitle").value.trim()){alert("請輸入行程名稱");return;}
-  t.plans.push({id:uid(),date:state.selectedDate,time:$("planTime").value||"00:00",type:$("planType").value,
-    title:$("planTitle").value.trim(),note:$("planNote").value.trim(),source:"manual",order:9999});
-  reorderByTime(t,state.selectedDate);
-  $("planTime").value="";$("planTitle").value="";$("planNote").value="";save();render();
+  var vals={date:date,time:$("planTime").value||"00:00",type:$("planType").value,title:$("planTitle").value.trim(),note:$("planNote").value.trim()};
+  if(state.editingPlan){
+    var p=t.plans.find(function(x){return x.id===state.editingPlan;});
+    if(p){
+      var oldDate=p.date;
+      Object.assign(p,vals);
+      if(oldDate!==date){p.order=9999;reorderByTime(t,oldDate);}
+      reorderByTime(t,date);
+    }
+  }else{
+    var np={id:uid(),source:"manual",order:9999};
+    Object.assign(np,vals);t.plans.push(np);
+    reorderByTime(t,date);
+  }
+  state.selectedDate=date;
+  resetPlanForm();save();render();
+}
+function editPlan(id){
+  var t=activeTrip();if(!t)return;
+  var p=t.plans.find(function(x){return x.id===id;});if(!p)return;
+  state.editingPlan=id;
+  $("planDate").value=p.date;$("planTime").value=p.time==="00:00"?"":p.time;
+  $("planType").value=p.type;$("planTitle").value=p.title;$("planNote").value=p.note||"";
+  $("planFormTitle").textContent="編輯行程";$("btnAddPlan").textContent="儲存行程";show("btnCancelPlan",true);
+  showTab("itinerary");window.scrollTo(0,0);
 }
 function movePlan(id,dir){
   var t=activeTrip();if(!t)return;
@@ -639,9 +734,12 @@ function deletePlan(id){
     removeHotel(p.hotelId);return;
   }
   if(!confirm("確定刪除這個行程？"))return;
+  if(state.editingPlan===id)resetPlanForm();
   if(p.jrId){t.jr=t.jr.filter(function(j){return j.id!==p.jrId;});}
   t.plans=t.plans.filter(function(x){return x.id!==id;});save();render();
 }
+
+/* ---------- 交通 ---------- */
 function applyKind(){
   var f=$("trKind").value==="flight";
   show("jrFields",!f);show("jrPdfBox",!f);show("flFields",f);show("flArrDateBox",f);
@@ -769,6 +867,8 @@ function deleteTransport(id){
   if(state.editingJR===id){state.editingJR=null;resetForm();}
   save();render();
 }
+
+/* ---------- 酒店 ---------- */
 function hotelPlans(t,h){
   return {
     inP:t.plans.find(function(p){return p.hotelId===h.id&&p.role==="in";}),
@@ -834,7 +934,14 @@ function deleteHotel(id){
   if(!confirm("確定刪除這間酒店（行程中的入住／退房項目也會刪除）？"))return;
   removeHotel(id);
 }
+
+/* ---------- 開支 ---------- */
 function toggleSplit(){show("splitMembers",$("expSplit").checked);}
+function resetExpForm(){
+  state.editingExpense=null;
+  $("expDate").value="";$("expAmount").value="";$("expNote").value="";$("expSplit").checked=false;toggleSplit();
+  $("expFormTitle").textContent="加入開支";$("btnAddExp").textContent="加入開支";show("btnCancelExp",false);
+}
 function addExpense(){
   var t=activeTrip();if(!t)return;
   var amount=+$("expAmount").value;
@@ -844,13 +951,33 @@ function addExpense(){
     document.querySelectorAll(".splitMember").forEach(function(c){if(c.checked)participants.push(+c.value);});
     if(participants.length===0){alert("請選擇參與攤分的成員");return;}
   }
-  t.expenses.push({id:uid(),date:$("expDate").value||state.selectedDate||"",category:$("expCategory").value,amount:amount,
-    currency:$("expCurrency").value,payer:+$("expPayer").value,split:split,participants:participants,note:$("expNote").value.trim()});
-  $("expDate").value="";$("expAmount").value="";$("expNote").value="";$("expSplit").checked=false;toggleSplit();save();render();
+  var vals={date:$("expDate").value||state.selectedDate||"",category:$("expCategory").value,amount:amount,
+    currency:$("expCurrency").value,payer:+$("expPayer").value,split:split,participants:participants,note:$("expNote").value.trim()};
+  if(state.editingExpense){
+    var e=t.expenses.find(function(x){return x.id===state.editingExpense;});
+    if(e)Object.assign(e,vals);
+  }else{
+    var ne={id:uid()};Object.assign(ne,vals);t.expenses.push(ne);
+  }
+  resetExpForm();save();render();
+}
+function editExpense(id){
+  var t=activeTrip();if(!t)return;
+  var e=t.expenses.find(function(x){return x.id===id;});if(!e)return;
+  state.editingExpense=id;
+  $("expDate").value=e.date||"";$("expCategory").value=e.category;$("expAmount").value=e.amount;
+  $("expCurrency").value=e.currency;$("expNote").value=e.note||"";
+  if(t.members.some(function(m){return m.id===e.payer;}))$("expPayer").value=String(e.payer);
+  $("expSplit").checked=!!e.split;toggleSplit();
+  document.querySelectorAll(".splitMember").forEach(function(c){c.checked=(e.participants||[]).indexOf(+c.value)>=0;});
+  $("expFormTitle").textContent="編輯開支";$("btnAddExp").textContent="儲存開支";show("btnCancelExp",true);
+  showTab("expense");window.scrollTo(0,0);
 }
 function deleteExpense(id){
   if(!confirm("確定刪除這筆開支？"))return;
-  var t=activeTrip();t.expenses=t.expenses.filter(function(e){return e.id!==id;});save();render();
+  var t=activeTrip();t.expenses=t.expenses.filter(function(e){return e.id!==id;});
+  if(state.editingExpense===id)resetExpForm();
+  save();render();
 }
 function nameOf(t,id){var m=t.members.find(function(x){return x.id===id;});return m?m.name:"未知";}
 function showMemberTotals(){
@@ -906,6 +1033,7 @@ function renderDateBar(){
 function renderPlans(){
   var box=$("planList");box.innerHTML="";var t=activeTrip();if(!t)return;
   if(!state.selectedDate||dateRange(t.start,t.end).indexOf(state.selectedDate)<0)state.selectedDate=t.start;
+  if(!state.editingPlan&&planDateAuto!==state.selectedDate){$("planDate").value=state.selectedDate;planDateAuto=state.selectedDate;}
   $("selectedDateTitle").textContent=(state.selectedDate||"")+" 行程";
   var list=dayPlans(t,state.selectedDate);
   if(!list.length){box.innerHTML="<div class='empty'>當日暫無行程</div>";return;}
@@ -917,7 +1045,8 @@ function renderPlans(){
     d.addEventListener("drop",function(e){e.preventDefault();d.classList.remove("dragover");dropPlan(p.id);});
     var tag="",editBtn="";
     if(p.source==="jr"){tag="<br>交通班次（自動加入）";editBtn="<button class='small' data-act='edittr' data-id='"+p.jrId+"'>編輯</button>";}
-    if(p.source==="hotel"){tag="<br>酒店（自動加入）";editBtn="<button class='small' data-act='edithotel' data-id='"+p.hotelId+"'>編輯</button>";}
+    else if(p.source==="hotel"){tag="<br>酒店（自動加入）";editBtn="<button class='small' data-act='edithotel' data-id='"+p.hotelId+"'>編輯</button>";}
+    else{editBtn="<button class='small' data-act='editplan' data-id='"+p.id+"'>編輯</button>";}
     d.innerHTML="<div><div class='title'><span class='time'>"+esc(p.time)+"</span>"+esc(p.type)+"｜"+esc(p.title)+"</div>"+
       "<div class='meta'>"+esc(p.note)+tag+"</div></div>"+
       "<div class='actions'><span class='drag' title='拖曳調整次序'>☰</span>"+
@@ -970,7 +1099,8 @@ function renderMembers(){
   var t=activeTrip();if(!t)return;
   $("memberList").innerHTML=t.members.map(function(m){
     var mine=state.me[t.id]===m.id;
-    return "<div class='member'><span class='dot'></span>"+esc(m.name)+(m.isOwner?"（旅程建立者）":"")+(mine?"（你）":"")+"</div>";}).join("");
+    return "<div class='member'><div class='who'><span class='dot'></span>"+esc(m.name)+(m.isOwner?"（旅程建立者）":"")+(mine?"（你）":"")+"</div>"+
+      (mine?"":"<button class='small delete' data-act='delmember' data-id='"+m.id+"'>刪除</button>")+"</div>";}).join("");
   var prevPayer=$("expPayer").value;
   $("expPayer").innerHTML=t.members.map(function(m){return "<option value='"+m.id+"'>"+esc(m.name)+"</option>";}).join("");
   var want=prevPayer||String(state.me[t.id]||"");
@@ -993,7 +1123,8 @@ function renderExpense(){
     }
     div.innerHTML="<div><div class='title'>"+esc(e.category)+"｜"+esc(e.currency)+" "+fmt(e.amount)+"</div>"+
       "<div class='meta'>"+esc(e.date)+"｜付款人："+esc(nameOf(t,e.payer))+"｜"+st+"<br>"+esc(e.note)+"</div></div>"+
-      "<div class='actions'><button class='small delete' data-act='delexp' data-id='"+e.id+"'>刪除</button></div>";
+      "<div class='actions'><button class='small' data-act='editexp' data-id='"+e.id+"'>編輯</button>"+
+      "<button class='small delete' data-act='delexp' data-id='"+e.id+"'>刪除</button></div>";
     box.appendChild(div);
   });
 }
@@ -1013,23 +1144,30 @@ document.addEventListener("click",function(ev){
   else if(act==="legacy")uploadLegacy();
   else if(act==="up")movePlan(id,-1);
   else if(act==="down")movePlan(id,1);
+  else if(act==="editplan")editPlan(id);
   else if(act==="edittr")editTransport(id);
   else if(act==="deltr")deleteTransport(id);
   else if(act==="edithotel")editHotel(id);
   else if(act==="delhotel")deleteHotel(id);
   else if(act==="delplan")deletePlan(id);
+  else if(act==="editexp")editExpense(id);
   else if(act==="delexp")deleteExpense(id);
+  else if(act==="delmember")deleteMember(id);
 });
 $("btnCreate").addEventListener("click",createTrip);
 $("btnShare").addEventListener("click",shareTrip);
-$("btnCopy").addEventListener("click",copyShare);
+$("btnApplyCode").addEventListener("click",applyCode);
+$("btnCopyShort").addEventListener("click",function(){copyText($("shareShort"),$("shareMsg"));});
+$("btnCopy").addEventListener("click",function(){copyText($("shareCode"),$("shareMsg"));});
 $("btnCloseShare").addEventListener("click",function(){show("panelShare",false);});
 $("btnJoin").addEventListener("click",joinTrip);
 $("btnSaveCfg").addEventListener("click",saveConfig);
 $("btnClearCfg").addEventListener("click",clearConfig);
 MENUS.forEach(function(m){$("menu"+menuName(m)).addEventListener("click",function(){setMenu(m);});});
 $("btnAddPlan").addEventListener("click",addPlan);
+$("btnCancelPlan").addEventListener("click",resetPlanForm);
 $("btnAddExp").addEventListener("click",addExpense);
+$("btnCancelExp").addEventListener("click",resetExpForm);
 $("btnTotals").addEventListener("click",showMemberTotals);
 $("btnAddMember").addEventListener("click",addMember);
 $("jrSubmitBtn").addEventListener("click",addTransport);
@@ -1047,14 +1185,15 @@ window.addEventListener("unhandledrejection",function(e){
 applyKind();
 renderCloudPanel();
 render();
-if(state.config){
-  initCloud(state.config).then(function(){
+var startCfg=EMBEDDED_CONFIG||state.config;
+if(startCfg){
+  initCloud(startCfg).then(function(){
     if(!state.joined.length)setMenu("create");
   }).catch(function(e){setStatus("連線失敗","err");var b=$("errBox");b.classList.remove("hide");b.textContent="雲端連線失敗："+e.message;});
 }else{
-  setMenu("cloud");
+  setMenu("create");
 }
-window.__merge3=merge3;
+if(location.hash==="#setup")openCloudPanel();
 })();
 </script>
 <script>
